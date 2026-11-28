@@ -120,13 +120,18 @@
       <label style="font-size:12px; font-weight:bold;">管理者ID</label>
       <input type="text" id="admin-id" placeholder="IDを入力" style="margin:6px 0 12px;">
       <label style="font-size:12px; font-weight:bold;">パスワード</label>
-      <input type="password" id="admin-pw" placeholder="パスワードを入力" style="margin:6px 0 16px;">
+      <input type="password" id="admin-pw" placeholder="パスワードを入力" style="margin:6px 0 6px;">
+      <label style="display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#5a7565; margin-bottom:14px; cursor:pointer;">
+        <input type="checkbox" style="width:13px; height:13px; accent-color:#2f9e44;" onchange="document.getElementById('admin-pw').type = this.checked ? 'text' : 'password'">
+        パスワードを表示する
+      </label>
       <div style="display:flex; gap:10px;">
         <button type="button" class="btn" id="auth-close" style="flex:1;">閉じる</button>
         <button type="button" class="btn btn-primary" id="auth-ok" style="flex:1;">認証</button>
       </div>
     </div>
   </div>
+
 
   <div class="modal" id="admin-modal">
     <div class="modal-body">
