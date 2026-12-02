@@ -48,8 +48,10 @@
     .ver-text { font-size: 14px; color: #6b8776; font-weight: bold; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-body { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #e6f5ec; border-radius: 22px; padding: 20px; box-shadow: 8px 8px 16px #9bb8a8; }
-    @keyframes pulseAlert { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
-    .consult-banner { background: #fff5f5; border: 2px solid #fc8181; border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(229,62,62,0.18); animation: pulseAlert 2s infinite; }
+    @keyframes pulseAlert { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+    .consult-banner { background: #fff5f5; border: 2px solid #fc8181; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(229,62,62,0.18); animation: pulseAlert 2s infinite; }
+    .repair-banner { background: #fffaf0; border: 2px solid #f6ad55; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(221,107,32,0.16); }
+    .repair-row { background: #fff; border: 1px solid #fbd38d; border-radius: 10px; padding: 7px 12px; margin-top: 6px; font-size: 13px; font-weight: bold; color: #2d3748; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
   </style>
 </head>
 <body>
@@ -69,15 +71,15 @@
       <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#2b8a3e; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
-          <div>①   業者名を選択</div>
-          <div>②   ４桁PINを入力</div>
+          <div>① 業者名を選択</div>
+          <div>② ４桁PINを入力</div>
           <div>③ 【入室】ボタンを押下</div>
         </div>
         <div style="margin-top:8px;">※業者名の新規登録やPINを忘れた場合は<br>管理者までお知らせください</div>
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.2</span>
+      <span class="ver-text">Ver.1.3.3</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -93,6 +95,7 @@
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
       <div id="vendor-consult-box"></div>
+      <div id="vendor-repair-box"></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -112,7 +115,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.2</span>
+      <span class="ver-text">Ver.1.3.3</span>
       <button type="button" class="btn" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -152,7 +155,7 @@
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var currentVendor = "", vendors = new Array(), items = new Array(), consults = new Array();
+    var currentVendor = "", vendors = new Array(), items = new Array(), consults = new Array(), repairs = new Array();
     function checkLoginReady() {
       var v = document.getElementById("login-vendor").value;
       var p = document.getElementById("login-pass").value.trim();
@@ -191,6 +194,19 @@
           '</div></div>';
       }).join("");
 
+      var myRepairs = repairs.filter(function(r){ return r.vendor === currentVendor && !r.is_returned; });
+      document.getElementById("vendor-repair-box").innerHTML = myRepairs.length ? (
+        '<div class="repair-banner">' +
+        '<div style="color:#c05621;font-weight:bold;font-size:16px;">🔧 修理依頼のお知らせ（' + myRepairs.length + '件）※来院時にご対応をお願いいたします</div>' +
+        myRepairs.map(function(r){
+          return '<div class="repair-row">' +
+            '<span style="color:#c05621;">依頼日：' + r.deposit_date.replace(/-/g,"/") + '</span>' +
+            '<span>' + (r.maker ? '【' + r.maker.replace(/</g,"&lt;") + '】' : '') + r.item_name.replace(/</g,"&lt;") + (r.serial_no ? ' (Lot No. ' + r.serial_no.replace(/</g,"&lt;") + ')' : '') + '</span>' +
+            '<span style="color:#c53030;">症状：' + r.symptom.replace(/</g,"&lt;") + '</span>' +
+            '<span style="font-size:12px;color:#5a6772;">見積り：' + (r.estimate_req || '要') + ' / 担当：' + (r.staff_name || '-') + '</span>' +
+          '</div>';
+        }).join("") + '</div>'
+      ) : '';
       var myOrders = items.filter(function(it){ return it.vendor === currentVendor && Number(it.ordered_qty || 0) > 0; });
       var tbody = document.getElementById("order-tbody");
       if (myOrders.length === 0) {
@@ -252,6 +268,8 @@
         items = await r1.json();
         var r2 = await api("/consultations?select=*&order=id.asc");
         if (r2.ok) consults = await r2.json();
+        var r3 = await api("/repairs?select=*&order=id.asc");
+        if (r3.ok) repairs = await r3.json();
         var act = document.activeElement;
         var isEditing = act && act.id && (act.id.indexOf("price-") === 0 || act.id.indexOf("part-") === 0);
         if (currentVendor && !isEditing) renderOrders();
@@ -259,6 +277,7 @@
       } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
     }
     loadAll(); setInterval(loadAll, 5000);
+
     async function toggleOrderConfirm(id, isChecked) {
       var now = new Date();
       var ts = isChecked ? ((now.getMonth()+1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0")) : "";
@@ -323,6 +342,7 @@
         if (!res.ok) return alert("変更エラー: " + await res.text());
         await api("/inventory?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
         await api("/consultations?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
+        await api("/repairs?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
         alert("業者名を「" + newName + "」に変更しました");
       } else {
         if (newPass.length !== 4) return alert("PINは4桁で入力してください");
