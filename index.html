@@ -72,17 +72,22 @@
 <body>
   <div class="screen" id="login-screen">
     <div style="display:flex; justify-content:flex-end; gap:8px;">
-      <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:12px; padding:7px 12px;">🔑 再認証</button>
-      <button type="button" class="btn" id="open-admin-auth-btn" style="font-size:12px; padding:7px 12px;">⚙️ 管理画面</button>
+      <button type="button" class="btn" onclick="openClinicReauth()"
+        style="font-size:12px; padding:7px 12px;">🔑 再認証</button>
+      <button type="button" class="btn" id="open-admin-auth-btn"
+        style="font-size:12px; padding:7px 12px;">⚙️ 管理画面</button>
     </div>
     <div class="login-center">
       <h1 class="login-title">🦷 ふくい歯科クリニック<br>受注・納品登録システム</h1>
       <div class="clock" id="clock">読み込み中...</div>
       <div style="max-width:420px; margin:0 auto;">
         <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">業者名を選択してください</div>
-        <select id="login-vendor" tabindex="-1" onchange="checkLoginReady()" style="margin-bottom:8px;"><option value="">-- 業者名を選択 --</option></select>
+        <select id="login-vendor" tabindex="-1" onchange="checkLoginReady()"
+          style="margin-bottom:8px;"><option value="">-- 業者名を選択 --</option></select>
         <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">4桁パスワード</div>
-        <input type="password" id="login-pass" maxlength="4" inputmode="numeric" placeholder="****" oninput="checkLoginReady()" onkeydown="if(event.key==='Enter')this.blur()" style="text-align:center; letter-spacing:8px; font-size:19px; margin-bottom:12px;">
+        <input type="password" id="login-pass" maxlength="4" inputmode="numeric"
+          placeholder="****" oninput="checkLoginReady()" onkeydown="if(event.key==='Enter')this.blur()"
+          style="text-align:center; letter-spacing:8px; font-size:19px; margin-bottom:12px;">
       </div>
       <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#2b8a3e; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
@@ -95,12 +100,14 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.5</span>
+      <span class="ver-text">Ver.1.4.6</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
-      <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
+      <button type="button" class="btn btn-primary" id="enter-btn" disabled
+        style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
 
+  
 
 
     <!-- ここから v-3 -->
@@ -109,9 +116,13 @@
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
           <strong style="font-size:19px; color:#2b8a3e;">📦 受注処理・納品処理</strong>
-          <span id="vendor-badge" style="background:#b2f2bb; padding:4px 12px; border-radius:10px; font-size:13px; font-weight:bold;"></span>
+          <span id="vendor-badge"
+            style="background:#b2f2bb; padding:4px 12px; border-radius:10px;
+                   font-size:13px; font-weight:bold;"></span>
         </div>
-        <span style="font-size:12px; color:#496b57; font-weight:bold;">※納品時は単価を入力して全数または一部納品を押してください</span>
+        <span style="font-size:12px; color:#496b57; font-weight:bold;">
+          ※納品時は単価を入力して全数または一部納品を押してください
+        </span>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
       <div id="vendor-consult-box"></div>
@@ -135,11 +146,11 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.5</span>
-      <button type="button" class="btn" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
+      <span class="ver-text">Ver.1.4.6</span>
+      <button type="button" class="btn" id="exit-btn"
+        style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
-
   <div class="modal" id="admin-auth-modal">
     <div class="modal-body" style="max-width:360px;">
       <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">管理者ログイン</h3>
@@ -147,8 +158,10 @@
       <input type="text" id="admin-id" placeholder="IDを入力" style="margin:6px 0 12px;">
       <label style="font-size:12px; font-weight:bold;">パスワード</label>
       <input type="password" id="admin-pw" placeholder="パスワードを入力" style="margin:6px 0 6px;">
-      <label style="display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#5a7565; margin-bottom:14px; cursor:pointer;">
-        <input type="checkbox" style="width:13px; height:13px; accent-color:#2f9e44;" onchange="document.getElementById('admin-pw').type = this.checked ? 'text' : 'password'">
+      <label style="display:inline-flex; align-items:center; gap:5px; font-size:11px;
+                    color:#5a7565; margin-bottom:14px; cursor:pointer;">
+        <input type="checkbox" style="width:13px; height:13px; accent-color:#2f9e44;"
+          onchange="document.getElementById('admin-pw').type = this.checked ? 'text' : 'password'">
         パスワードを表示する
       </label>
       <div style="display:flex; gap:10px;">
@@ -158,6 +171,7 @@
     </div>
   </div>
 
+  
 
 
   
@@ -313,130 +327,254 @@
       for (var pid in savedParts) { var selEl = document.getElementById(pid); if (selEl) selEl.value = savedParts[pid]; }
     }
 
-        // ここから v-7
-    async function loadAll(keepTemp) {
+
+
+
+            // ここから v-7
+    var isLoadingAll = false;
+    var masterLoaded = false;
+
+    async function loadAll(keepTemp, forceMaster) {
+      if (!getClinicPass()) return;
+      if (isLoadingAll) return;
+      isLoadingAll = true;
       if (!keepTemp) justCompletedIds = new Array();
       try {
-        var r0 = await api("/vendors?select=*&order=name.asc");
-        if (r0.ok) {
-          vendors = await r0.json();
-          var sel = document.getElementById("login-vendor"), old = sel.value;
-          sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' + vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
-          if (vendors.some(function(v){ return v.name === old; })) sel.value = old;
-          checkLoginReady();
-          var isAdmOpen = document.getElementById("admin-modal").style.display === "flex";
-          if (!isAdmOpen) {
-            document.getElementById("adm-vendor-list").innerHTML = vendors.length ? vendors.map(function(v, i){
-              return '<div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; padding:8px; border-radius:12px; box-shadow:inset 2px 2px 5px #c5dcd0;">' +
-                '<input type="text" id="vn-' + i + '" value="' + v.name.replace(/"/g,"&quot;") + '" style="flex:2; padding:6px; font-weight:bold;">' +
-                '<input type="text" id="vp-' + i + '" value="' + (v.passcode || '') + '" maxlength="4" placeholder="4桁" style="flex:1; padding:6px; text-align:center;">' +
-                '<button type="button" class="btn btn-primary" style="padding:6px 10px; font-size:12px; white-space:nowrap;" onclick="updateVendor(' + i + ')">保存</button>' +
-                '<button type="button" class="btn btn-danger" style="white-space:nowrap;" onclick="delVendor(' + i + ')">削除</button></div>';
-            }).join("") : '<p style="font-size:13px; color:#6b8776; text-align:center;">登録されている業者はいません</p>';
+        if (!masterLoaded || forceMaster) {
+          var r0 = await api("/vendors?select=id,name,passcode&order=name.asc");
+          if (r0.ok) {
+            vendors = await r0.json();
+            var sel = document.getElementById("login-vendor"), old = sel.value;
+            sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' + vendors.map(function(v) {
+              return '<option value="' + v.name + '">' + v.name + '</option>';
+            }).join("");
+            if (vendors.some(function(v) { return v.name === old; })) sel.value = old;
+            checkLoginReady();
+            var isAdmOpen = document.getElementById("admin-modal").style.display === "flex";
+            if (!isAdmOpen) {
+              document.getElementById("adm-vendor-list").innerHTML = vendors.length ? vendors.map(function(v, i) {
+                return '<div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; ' +
+                  'padding:8px; border-radius:12px; box-shadow:inset 2px 2px 5px #c5dcd0;">' +
+                  '<input type="text" id="vn-' + i + '" value="' + v.name.replace(/"/g, "&quot;") +
+                  '" style="flex:2; padding:6px; font-weight:bold;">' +
+                  '<input type="text" id="vp-' + i + '" value="' + (v.passcode || '') +
+                  '" maxlength="4" placeholder="4桁" style="flex:1; padding:6px; text-align:center;">' +
+                  '<button type="button" class="btn btn-primary" ' +
+                  'style="padding:6px 10px; font-size:12px; white-space:nowrap;" ' +
+                  'onclick="updateVendor(' + i + ')">保存</button>' +
+                  '<button type="button" class="btn btn-danger" style="white-space:nowrap;" ' +
+                  'onclick="delVendor(' + i + ')">削除</button></div>';
+              }).join("") : '<p style="font-size:13px; color:#6b8776; text-align:center;">登録されている業者はいません</p>';
+            }
           }
+          masterLoaded = true;
         }
-        var r1 = await api("/inventory?select=*&order=id.asc");
+        var invCols = "id,vendor,item_name,maker,ordered_qty,unit," +
+          "order_confirmed,order_confirmed_at,today_delivery,unit_price";
+        var r1 = await api("/inventory?select=" + invCols + "&order=id.asc");
         if (!r1.ok) throw new Error(await r1.text());
         items = await r1.json();
-        var r2 = await api("/consultations?select=*&order=id.asc");
+        var r2 = await api("/consultations?select=id,vendor,category,staff_name,detail&order=id.asc");
         if (r2.ok) consults = await r2.json();
-        var r3 = await api("/repairs?select=*&order=id.asc");
+        var repCols = "id,vendor,is_returned,vendor_status,deposit_date," +
+          "maker,item_name,serial_no,symptom,estimate_req,staff_name";
+        var r3 = await api("/repairs?select=" + repCols + "&order=id.asc");
         if (r3.ok) repairs = await r3.json();
         var act = document.activeElement;
         var isEditing = act && act.id && (act.id.indexOf("price-") === 0 || act.id.indexOf("part-") === 0);
         if (currentVendor && !isEditing) renderOrders();
         document.getElementById("status").innerText = "";
-      } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
+      } catch (e) {
+        document.getElementById("status").innerText = "エラー: " + e.message;
+      } finally {
+        isLoadingAll = false;
+      }
     }
-    loadAll(); setInterval(function(){ loadAll(false); }, 5000);
+    loadAll(false, true);
+    setInterval(function() {
+      if (document.hidden) return;
+      loadAll(false, false);
+    }, 15000);
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) loadAll(false, true);
+    });
     async function takeRepair(id) {
-      await api("/repairs?id=eq." + id, { method: "PATCH", body: JSON.stringify({ vendor_status: "in_progress" }) });
-      await loadAll(true);
+      await api("/repairs?id=eq." + id, {
+        method: "PATCH",
+        body: JSON.stringify({ vendor_status: "in_progress" })
+      });
+      await loadAll(true, false);
     }
     async function finishRepair(id) {
       justCompletedIds.push(id);
-      await api("/repairs?id=eq." + id, { method: "PATCH", body: JSON.stringify({ vendor_status: "completed" }) });
-      await loadAll(true);
+      await api("/repairs?id=eq." + id, {
+        method: "PATCH",
+        body: JSON.stringify({ vendor_status: "completed" })
+      });
+      await loadAll(true, false);
     }
     async function toggleOrderConfirm(id, isChecked) {
       var now = new Date();
-      var ts = isChecked ? ((now.getMonth()+1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0")) : "";
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ order_confirmed: isChecked, order_confirmed_at: ts }) });
-      await loadAll(true);
+      var ts = isChecked
+        ? ((now.getMonth() + 1) + "/" + now.getDate() + " " +
+           String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"))
+        : "";
+      await api("/inventory?id=eq." + id, {
+        method: "PATCH",
+        body: JSON.stringify({ order_confirmed: isChecked, order_confirmed_at: ts })
+      });
+      await loadAll(true, false);
     }
 
+
+    
+
         // ここから v-8
-    async function doneConsult(id) { if (confirm("スタッフへの対応が完了しましたか？（この通知を消去します）")) { await api("/consultations?id=eq." + id, { method: "DELETE" }); await loadAll(true); } }
+    async function doneConsult(id) {
+      if (confirm("スタッフへの対応が完了しましたか？（この通知を消去します）")) {
+        await api("/consultations?id=eq." + id, { method: "DELETE" });
+        await loadAll(true, false);
+      }
+    }
     async function deliverAll(id) {
-      var it = items.find(function(x){ return x.id === id; }); if (!it) return;
+      var it = items.find(function(x) { return x.id === id; });
+      if (!it) return;
       var rawPrice = document.getElementById("price-" + id).value.trim();
       if (rawPrice === "") return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
       var price = Number(rawPrice), oq = Number(it.ordered_qty), td = Number(it.today_delivery || 0);
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ ordered_qty: 0, order_confirmed: false, order_confirmed_at: "", today_delivery: td + oq, unit_price: price, delivery_checked: false }) });
-      alert(it.item_name + " を全数納品（" + oq + (it.unit||"個") + "・単価" + price + "円）として送信しました！"); await loadAll(true);
+      var payload = {
+        ordered_qty: 0, order_confirmed: false, order_confirmed_at: "",
+        today_delivery: td + oq, unit_price: price, delivery_checked: false
+      };
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) });
+      alert(it.item_name + " を全数納品（" + oq + (it.unit || "個") + "・単価" + price + "円）として送信しました！");
+      await loadAll(true, false);
     }
     async function deliverPart(id) {
-      var it = items.find(function(x){ return x.id === id; }); if (!it) return;
+      var it = items.find(function(x) { return x.id === id; });
+      if (!it) return;
       var rawPrice = document.getElementById("price-" + id).value.trim();
       if (rawPrice === "") return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
       var price = Number(rawPrice), partQty = Number(document.getElementById("part-" + id).value);
       var remain = Number(it.ordered_qty) - partQty, td = Number(it.today_delivery || 0);
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ ordered_qty: remain, today_delivery: td + partQty, unit_price: price, delivery_checked: false }) });
-      alert(it.item_name + " を一部納品（" + partQty + (it.unit||"個") + "・単価" + price + "円）しました。残注文数は " + remain + (it.unit||"個") + " です。"); await loadAll(true);
+      var payload = {
+        ordered_qty: remain, today_delivery: td + partQty,
+        unit_price: price, delivery_checked: false
+      };
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) });
+      alert(it.item_name + " を一部納品（" + partQty + (it.unit || "個") + "・単価" + price +
+        "円）しました。残注文数は " + remain + (it.unit || "個") + " です。");
+      await loadAll(true, false);
     }
     document.getElementById("enter-btn").onclick = function() {
-      var vName = document.getElementById("login-vendor").value, pw = document.getElementById("login-pass").value.trim();
+      var vName = document.getElementById("login-vendor").value;
+      var pw = document.getElementById("login-pass").value.trim();
       if (!vName) return alert("業者名を選択してください");
-      var vObj = vendors.find(function(v){ return v.name === vName; });
-      if (!vObj || !vObj.passcode) return alert("この業者はまだパスワードが設定されていません。管理画面から設定してください。");
+      var vObj = vendors.find(function(v) { return v.name === vName; });
+      if (!vObj || !vObj.passcode) {
+        return alert("この業者はまだパスワードが設定されていません。管理画面から設定してください。");
+      }
       if (vObj.passcode !== pw) return alert("4桁パスワードが正しくありません");
-      currentVendor = vName; document.getElementById("vendor-badge").innerText = "業者: " + currentVendor;
-      document.getElementById("login-screen").style.display = "none"; document.getElementById("main-screen").style.display = "flex"; renderOrders();
+      currentVendor = vName;
+      document.getElementById("vendor-badge").innerText = "業者: " + currentVendor;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("main-screen").style.display = "flex";
+      renderOrders();
     };
-    document.getElementById("exit-btn").onclick = function() { currentVendor = ""; justCompletedIds = new Array(); document.getElementById("login-pass").value = ""; checkLoginReady(); document.getElementById("main-screen").style.display = "none"; document.getElementById("login-screen").style.display = "flex"; };
-    document.getElementById("open-admin-auth-btn").onclick = function() { document.getElementById("admin-auth-modal").style.display = "flex"; };
-    document.getElementById("auth-close").onclick = function() { document.getElementById("admin-auth-modal").style.display = "none"; };
+    document.getElementById("exit-btn").onclick = function() {
+      currentVendor = "";
+      justCompletedIds = new Array();
+      document.getElementById("login-pass").value = "";
+      checkLoginReady();
+      document.getElementById("main-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    };
+    document.getElementById("open-admin-auth-btn").onclick = function() {
+      document.getElementById("admin-auth-modal").style.display = "flex";
+    };
+    document.getElementById("auth-close").onclick = function() {
+      document.getElementById("admin-auth-modal").style.display = "none";
+    };
     document.getElementById("auth-ok").onclick = function() {
-      var id = document.getElementById("admin-id").value.trim(), pw = document.getElementById("admin-pw").value.trim();
-      if (id === "291DC" && pw === "asdf654zxcv321") { document.getElementById("admin-id").value = ""; document.getElementById("admin-pw").value = ""; document.getElementById("admin-auth-modal").style.display = "none"; document.getElementById("admin-modal").style.display = "flex"; }
-      else { alert("IDまたはパスワードが違います"); }
+      var id = document.getElementById("admin-id").value.trim();
+      var pw = document.getElementById("admin-pw").value.trim();
+      if (id === "291DC" && pw === "asdf654zxcv321") {
+        document.getElementById("admin-id").value = "";
+        document.getElementById("admin-pw").value = "";
+        document.getElementById("admin-auth-modal").style.display = "none";
+        document.getElementById("admin-modal").style.display = "flex";
+      } else {
+        alert("IDまたはパスワードが違います");
+      }
     };
-    document.getElementById("admin-close").onclick = function() { document.getElementById("admin-modal").style.display = "none"; loadAll(true); };
+    document.getElementById("admin-close").onclick = function() {
+      document.getElementById("admin-modal").style.display = "none";
+      loadAll(true, true);
+    };
     document.getElementById("adm-add-btn").onclick = async function() {
-      var n = document.getElementById("adm-new-v").value.trim(), p = document.getElementById("adm-new-p").value.trim();
+      var n = document.getElementById("adm-new-v").value.trim();
+      var p = document.getElementById("adm-new-p").value.trim();
       if (!n) return alert("業者名を入力してください");
       if (p && p.length !== 4) return alert("パスワードは4桁の数字で入力してください");
       var res = await api("/vendors", { method: "POST", body: JSON.stringify({ name: n, passcode: p }) });
       if (!res.ok) return alert("登録エラー: " + await res.text());
-      document.getElementById("adm-new-v").value = ""; document.getElementById("adm-new-p").value = "";
-      document.getElementById("admin-modal").style.display = "none"; await loadAll(true); document.getElementById("admin-modal").style.display = "flex";
+      document.getElementById("adm-new-v").value = "";
+      document.getElementById("adm-new-p").value = "";
+      document.getElementById("admin-modal").style.display = "none";
+      await loadAll(true, true);
+      document.getElementById("admin-modal").style.display = "flex";
     };
     async function updateVendor(idx) {
-      var v = vendors.at(idx); if (!v) return;
-      var newName = document.getElementById("vn-" + idx).value.trim(), newPass = document.getElementById("vp-" + idx).value.trim();
+      var v = vendors.at(idx);
+      if (!v) return;
+      var newName = document.getElementById("vn-" + idx).value.trim();
+      var newPass = document.getElementById("vp-" + idx).value.trim();
       var nameChanged = newName !== v.name, passChanged = newPass !== (v.passcode || "");
       if (!nameChanged && !passChanged) return alert("変更箇所がありません");
-      if (nameChanged && passChanged) return alert("一度の操作では、業者名とPINのどちらか一方しか変更できません。");
+      if (nameChanged && passChanged) {
+        return alert("一度の操作では、業者名とPINのどちらか一方しか変更できません。");
+      }
       if (nameChanged) {
         if (!newName) return alert("業者名を入力してください");
-        if (vendors.some(function(x, j){ return j !== idx && x.name === newName; })) return alert("すでに同じ業者名が登録されています");
-        var res = await api("/vendors?name=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ name: newName }) });
+        if (vendors.some(function(x, j) { return j !== idx && x.name === newName; })) {
+          return alert("すでに同じ業者名が登録されています");
+        }
+        var res = await api("/vendors?name=eq." + encodeURIComponent(v.name), {
+          method: "PATCH", body: JSON.stringify({ name: newName })
+        });
         if (!res.ok) return alert("変更エラー: " + await res.text());
-        await api("/inventory?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
-        await api("/consultations?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
-        await api("/repairs?vendor=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ vendor: newName }) });
+        await api("/inventory?vendor=eq." + encodeURIComponent(v.name), {
+          method: "PATCH", body: JSON.stringify({ vendor: newName })
+        });
+        await api("/consultations?vendor=eq." + encodeURIComponent(v.name), {
+          method: "PATCH", body: JSON.stringify({ vendor: newName })
+        });
+        await api("/repairs?vendor=eq." + encodeURIComponent(v.name), {
+          method: "PATCH", body: JSON.stringify({ vendor: newName })
+        });
         alert("業者名を「" + newName + "」に変更しました");
       } else {
         if (newPass.length !== 4) return alert("PINは4桁で入力してください");
-        await api("/vendors?name=eq." + encodeURIComponent(v.name), { method: "PATCH", body: JSON.stringify({ passcode: newPass }) });
+        await api("/vendors?name=eq." + encodeURIComponent(v.name), {
+          method: "PATCH", body: JSON.stringify({ passcode: newPass })
+        });
         alert(v.name + " のPINを変更しました");
       }
-      document.getElementById("admin-modal").style.display = "none"; await loadAll(true); document.getElementById("admin-modal").style.display = "flex";
+      document.getElementById("admin-modal").style.display = "none";
+      await loadAll(true, true);
+      document.getElementById("admin-modal").style.display = "flex";
     }
     async function delVendor(idx) {
-      var v = vendors.at(idx); if (!v) return;
-      if (confirm(v.name + " を削除しますか？")) { await api("/vendors?name=eq." + encodeURIComponent(v.name), { method: "DELETE" }); document.getElementById("admin-modal").style.display = "none"; await loadAll(true); document.getElementById("admin-modal").style.display = "flex"; }
+      var v = vendors.at(idx);
+      if (!v) return;
+      if (confirm(v.name + " を削除しますか？")) {
+        await api("/vendors?name=eq." + encodeURIComponent(v.name), { method: "DELETE" });
+        document.getElementById("admin-modal").style.display = "none";
+        await loadAll(true, true);
+        document.getElementById("admin-modal").style.display = "flex";
+      }
     }
   </script>
 </body>
 </html>
+
