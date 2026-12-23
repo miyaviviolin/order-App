@@ -418,52 +418,53 @@
       try {
         if (!masterLoaded || forceMaster) {
           var r0 = await api("/vendors?select=id,name,passcode&order=name.asc");
-          if (r0.ok) {
-            vendors = await r0.json();
-            var sel = document.getElementById("login-vendor"), old = sel.value;
-            sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' +
-              vendors.map(function(v) {
-                return '<option value="' + v.name + '">' + v.name + '</option>';
-              }).join("");
-            if (vendors.some(function(v) { return v.name === old; })) {
-              sel.value = old;
-            }
-            checkLoginReady();
-            var isAdmOpen =
-              document.getElementById("admin-modal").style.display === "flex";
-            if (!isAdmOpen) {
-              document.getElementById("adm-vendor-list").innerHTML =
-                vendors.length
-                  ? vendors.map(function(v, i) {
-                      return '<div style="display:flex; gap:6px; ' +
-                        'align-items:center; margin-bottom:8px; padding:8px; ' +
-                        'border-radius:12px; ' +
-                        'box-shadow:inset 2px 2px 5px #c5dcd0;">' +
-                        '<input type="text" id="vn-' + i + '" value="' +
-                        v.name.replace(/"/g, "&quot;") +
-                        '" style="flex:2; padding:6px; font-weight:bold;">' +
-                        '<input type="text" id="vp-' + i + '" value="' +
-                        (v.passcode || '') +
-                        '" maxlength="4" placeholder="4桁" ' +
-                        'style="flex:1; padding:6px; text-align:center;">' +
-                        '<button type="button" class="btn btn-primary" ' +
-                        'style="padding:6px 10px; font-size:12px; ' +
-                        'white-space:nowrap;" ' +
-                        'onclick="updateVendor(' + i + ')">保存</button>' +
-                        '<button type="button" class="btn btn-danger" ' +
-                        'style="white-space:nowrap;" ' +
-                        'onclick="delVendor(' + i + ')">削除</button></div>';
-                    }).join("")
-                  : '<p style="font-size:13px; color:#6b8776; ' +
-                    'text-align:center;">登録されている業者はいません</p>';
-            }
+          if (!r0.ok) throw new Error(await r0.text());
+          vendors = await r0.json();
+          var sel = document.getElementById("login-vendor"), old = sel.value;
+          sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' +
+            vendors.map(function(v) {
+              return '<option value="' + v.name + '">' + v.name + '</option>';
+            }).join("");
+          if (vendors.some(function(v) { return v.name === old; })) {
+            sel.value = old;
           }
-          masterLoaded = true;
+          checkLoginReady();
+
+          var isAdmOpen =
+            document.getElementById("admin-modal").style.display === "flex";
+          if (!isAdmOpen) {
+            document.getElementById("adm-vendor-list").innerHTML =
+              vendors.length
+                ? vendors.map(function(v, i) {
+                    return '<div style="display:flex; gap:6px; ' +
+                      'align-items:center; margin-bottom:8px; padding:8px; ' +
+                      'border-radius:12px; ' +
+                      'box-shadow:inset 2px 2px 5px #c5dcd0;">' +
+                      '<input type="text" id="vn-' + i + '" value="' +
+                      v.name.replace(/"/g, "&quot;") +
+                      '" style="flex:2; padding:6px; font-weight:bold;">' +
+                      '<input type="text" id="vp-' + i + '" value="' +
+                      (v.passcode || '') +
+                      '" maxlength="4" placeholder="4桁" ' +
+                      'style="flex:1; padding:6px; text-align:center;">' +
+                      '<button type="button" class="btn btn-primary" ' +
+                      'style="padding:6px 10px; font-size:12px; ' +
+                      'white-space:nowrap;" ' +
+                      'onclick="updateVendor(' + i + ')">保存</button>' +
+                      '<button type="button" class="btn btn-danger" ' +
+                      'style="white-space:nowrap;" ' +
+                      'onclick="delVendor(' + i + ')">削除</button></div>';
+                  }).join("")
+                : '<p style="font-size:13px; color:#6b8776; ' +
+                  'text-align:center;">登録されている業者はいません</p>';
+          }
+          if (vendors.length > 0) masterLoaded = true;
         }
         if (!currentVendor && !forceMaster) {
           document.getElementById("status").innerText = "";
           return;
         }
+
         var invCols = "id,vendor,item_name,maker,ordered_qty,unit," +
           "order_confirmed,order_confirmed_at,today_delivery,unit_price";
         var r1 = await api("/inventory?select=" + invCols + "&order=id.asc");
@@ -502,6 +503,7 @@
         isLoadingAll = false;
       }
     }
+
     loadAll(false, true);
     setInterval(function() {
       if (document.hidden) return;
@@ -545,6 +547,9 @@
       });
       await loadAll(true, true);
     }
+
+
+
 
 
 
