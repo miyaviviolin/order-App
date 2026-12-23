@@ -491,7 +491,7 @@
       if (!keepTemp) justCompletedIds = new Array();
       try {
         if (!masterLoaded || forceMaster) {
-          var r0 = await api("/vendors?select=id,name,passcode&order=name.asc");
+          var r0 = await api("/vendors?select=name,passcode&order=name.asc");
           if (!r0.ok) throw new Error(await r0.text());
           vendors = await r0.json();
           var sel = document.getElementById("login-vendor"), old = sel.value;
@@ -503,7 +503,6 @@
             sel.value = old;
           }
           checkLoginReady();
-
           var isAdmOpen =
             document.getElementById("admin-modal").style.display === "flex";
           if (!isAdmOpen) {
@@ -538,7 +537,6 @@
           setStatusMsg("");
           return;
         }
-
         var invCols = "id,vendor,item_name,maker,ordered_qty,unit," +
           "order_confirmed,order_confirmed_at,today_delivery,unit_price";
         var r1 = await api("/inventory?select=" + invCols + "&order=id.asc");
@@ -577,7 +575,6 @@
         isLoadingAll = false;
       }
     }
-
     loadAll(false, true);
     setInterval(function() {
       if (document.hidden) return;
@@ -621,7 +618,6 @@
       });
       await loadAll(true, true);
     }
-
 
 
 
