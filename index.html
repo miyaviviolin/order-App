@@ -238,48 +238,116 @@
     <!-- ここから v-4 -->
   <div class="modal" id="admin-modal">
     <div class="modal-body">
-      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">業者名・4桁パスワード管理</h3>
+      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">
+        業者名・4桁パスワード管理
+      </h3>
       <label style="font-size:12px; font-weight:bold;">新しい業者を追加</label>
       <div style="display:flex; gap:6px; margin:6px 0 16px;">
         <input type="text" id="adm-new-v" placeholder="業者名" style="flex:2;">
-        <input type="text" id="adm-new-p" maxlength="4" placeholder="4桁PASS" style="flex:1; text-align:center;">
-        <button type="button" class="btn btn-primary" id="adm-add-btn" style="white-space:nowrap;">追加</button>
+        <input type="text" id="adm-new-p" maxlength="4" placeholder="4桁PASS"
+          style="flex:1; text-align:center;">
+        <button type="button" class="btn btn-primary" id="adm-add-btn"
+          style="white-space:nowrap;">追加</button>
       </div>
-      <div style="font-size:12px; font-weight:bold;">登録済み業者（業者名・4桁PIN変更／削除）</div>
-      <div style="font-size:11px; color:#c53030; margin-top:2px;">※一度の操作では、業者名とPINのどちらか一方しか変更できません</div>
+      <div style="font-size:12px; font-weight:bold;">
+        登録済み業者（業者名・4桁PIN変更／削除）
+      </div>
+      <div style="font-size:11px; color:#c53030; margin-top:2px;">
+        ※一度の操作では、業者名とPINのどちらか一方しか変更できません
+      </div>
       <div id="adm-vendor-list" style="margin:8px 0 16px;"></div>
-      <button type="button" class="btn" id="admin-close" style="width:100%;">閉じる</button>
+      <button type="button" class="btn" id="admin-close"
+        style="width:100%;">閉じる</button>
     </div>
   </div>
 
   <div class="auth-overlay" id="clinic-auth-modal">
     <div class="auth-box">
       <h3 style="margin:0 0 8px; color:#2b8a3e;">🔒 クリニック専用認証</h3>
-      <p style="font-size:12px; color:#2d4235; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
-      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
-      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
+      <p style="font-size:12px; color:#2d4235; margin:0 0 12px;">
+        初回のみ医院パスコードを入力してください
+      </p>
+      <input type="text" id="clinic-pass-input" autocomplete="off"
+        autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="パスコードを入力"
+        onkeydown="if(event.key==='Enter')saveClinicPass()"
+        style="margin-bottom:8px; text-align:center;
+               -webkit-text-security:disc;">
+      <div id="clinic-auth-err"
+        style="font-size:12px; color:#e53e3e; font-weight:bold;
+               min-height:18px; margin-bottom:8px;"></div>
+      <button type="button" class="btn btn-primary" id="clinic-pass-btn"
+        onclick="saveClinicPass()" style="width:100%; padding:11px;">
+        認証して開く
+      </button>
     </div>
   </div>
 
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var currentVendor = "", vendors = new Array(), items = new Array(), consults = new Array(), repairs = new Array(), justCompletedIds = new Array();
+    var currentVendor = "", vendors = new Array(), items = new Array();
+    var consults = new Array(), repairs = new Array();
+    var justCompletedIds = new Array();
 
-    function getClinicPass() {
-      return localStorage.getItem("fdc_clinic_pass") || "";
+    function normalizeClinicPass(raw) {
+      return String(raw || "")
+        .replace(/[！-～]/g, function(s) {
+          return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+        })
+        .replace(/\s+/g, "")
+        .toLowerCase();
     }
-    function saveClinicPass() {
-      var v = document.getElementById("clinic-pass-input").value.trim();
-      if (!v) return;
-      localStorage.setItem("fdc_clinic_pass", v);
-      document.getElementById("clinic-auth-modal").style.display = "none";
-      loadAll();
+    function getClinicPass() {
+      return normalizeClinicPass(localStorage.getItem("fdc_clinic_pass") || "");
+    }
+    async function saveClinicPass() {
+      var inp = document.getElementById("clinic-pass-input");
+      var errEl = document.getElementById("clinic-auth-err");
+      var btn = document.getElementById("clinic-pass-btn");
+      var v = normalizeClinicPass(inp ? inp.value : "");
+      if (!v) {
+        if (errEl) errEl.innerText = "パスコードを入力してください";
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.innerText = "認証確認中..."; }
+      if (errEl) errEl.innerText = "";
+      try {
+        var testRes = await fetch(SB_URL + "/vendors?select=id&limit=1", {
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": "Bearer " + SB_KEY,
+            "Content-Type": "application/json",
+            "x-clinic-pass": v
+          }
+        });
+        if (!testRes.ok) {
+          if (errEl) errEl.innerText = "パスコードが正しくありません";
+          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+          return;
+        }
+        var rows = await testRes.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          if (errEl) errEl.innerText = "パスコードが正しくありません";
+          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+          return;
+        }
+        localStorage.setItem("fdc_clinic_pass", v);
+        document.getElementById("clinic-auth-modal").style.display = "none";
+        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+        loadAll(false, true);
+      } catch (e) {
+        if (errEl) errEl.innerText = "通信エラー：接続を確認してください";
+        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+      }
     }
     function openClinicReauth() {
-      document.getElementById("clinic-pass-input").value = "";
+      var inp = document.getElementById("clinic-pass-input");
+      var errEl = document.getElementById("clinic-auth-err");
+      if (inp) inp.value = "";
+      if (errEl) errEl.innerText = "";
       document.getElementById("clinic-auth-modal").style.display = "flex";
-      setTimeout(function(){ document.getElementById("clinic-pass-input").focus(); }, 50);
+      setTimeout(function() { if (inp) inp.focus(); }, 50);
     }
     function checkClinicAuth() {
       if (!getClinicPass()) {
@@ -289,6 +357,8 @@
       return true;
     }
     checkClinicAuth();
+
+
 
         // ここから v-5
     function checkLoginReady() {
@@ -394,6 +464,11 @@
     var masterLoaded = false;
     var lastPollSnapshot = "";
 
+    function setStatusMsg(msg) {
+      var el = document.getElementById("status");
+      if (el) el.innerText = msg || "";
+    }
+
     function isAnyModalOpenForPoll() {
       var ids = new Array(
         "admin-auth-modal", "admin-modal", "clinic-auth-modal"
@@ -461,7 +536,7 @@
           if (vendors.length > 0) masterLoaded = true;
         }
         if (!currentVendor && !forceMaster) {
-          document.getElementById("status").innerText = "";
+          setStatusMsg("");
           return;
         }
 
@@ -484,7 +559,7 @@
           r: nextRepairs, j: justCompletedIds
         });
         if (!forceMaster && snap === lastPollSnapshot) {
-          document.getElementById("status").innerText = "";
+          setStatusMsg("");
           return;
         }
         lastPollSnapshot = snap;
@@ -496,9 +571,9 @@
         var isEditing = act && act.id &&
           (act.id.indexOf("price-") === 0 || act.id.indexOf("part-") === 0);
         if (currentVendor && !isEditing) renderOrders();
-        document.getElementById("status").innerText = "";
+        setStatusMsg("");
       } catch (e) {
-        document.getElementById("status").innerText = "エラー: " + e.message;
+        setStatusMsg("エラー: " + e.message);
       } finally {
         isLoadingAll = false;
       }
@@ -547,6 +622,8 @@
       });
       await loadAll(true, true);
     }
+
+
 
 
 
