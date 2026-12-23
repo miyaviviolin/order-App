@@ -282,7 +282,6 @@
       </button>
     </div>
   </div>
-
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
@@ -313,7 +312,7 @@
       if (btn) { btn.disabled = true; btn.innerText = "認証確認中..."; }
       if (errEl) errEl.innerText = "";
       try {
-        var testRes = await fetch(SB_URL + "/vendors?select=id&limit=1", {
+        var testRes = await fetch(SB_URL + "/staff?select=id&limit=1", {
           headers: {
             "apikey": SB_KEY,
             "Authorization": "Bearer " + SB_KEY,
