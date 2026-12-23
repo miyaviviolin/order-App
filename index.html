@@ -54,50 +54,19 @@
 
         <!-- ここから v-2 -->
     .ver-text { font-size: 14px; color: #6b8776; font-weight: bold; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4);
-             display: none; align-items: center; justify-content: center;
-             padding: 16px; z-index: 100; }
-    .modal-body { width: 100%; max-width: 480px; max-height: 90vh;
-                  overflow-y: auto; background: #e6f5ec;
-                  border-radius: 22px; padding: 20px;
-                  box-shadow: 8px 8px 16px #9bb8a8; }
-    .auth-overlay { position: fixed; inset: 0;
-                    background: rgba(45, 66, 53, 0.72);
-                    backdrop-filter: blur(4px); display: none;
-                    align-items: center; justify-content: center;
-                    padding: 16px; z-index: 9999; }
-    .auth-box { width: 100%; max-width: 380px; background: #e6f5ec;
-                border-radius: 22px; padding: 22px;
-                box-shadow: 0 16px 36px rgba(0,0,0,0.3);
-                text-align: center; }
-    @keyframes pulseAlert {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.012); }
-    }
-    .consult-banner { background: #fff5f5; border: 2px solid #fc8181;
-                      border-radius: 16px; padding: 12px 16px;
-                      margin-bottom: 10px;
-                      box-shadow: 0 4px 12px rgba(229,62,62,0.18);
-                      animation: pulseAlert 2s infinite; }
-    .repair-banner { background: #fffaf0; border: 2px solid #f6ad55;
-                     border-radius: 16px; padding: 12px 16px;
-                     margin-bottom: 10px;
-                     box-shadow: 0 4px 12px rgba(221,107,32,0.16); }
-    .repair-row { background: #fff; border: 1px solid #fbd38d;
-                  border-radius: 10px; padding: 8px 12px; margin-top: 6px;
-                  font-size: 13px; font-weight: bold; color: #2d3748;
-                  display: flex; justify-content: space-between;
-                  flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-    .repair-row.dimmed { background: #edf2f7; color: #a0aec0;
-                         border-color: #cbd5e0; }
-    .btn-rep-take { background: #ed8936; color: #fff; padding: 6px 12px;
-                    font-size: 12px; border-radius: 10px; box-shadow: none; }
-    .btn-rep-take:disabled { background: #cbd5e0; color: #718096;
-                             cursor: not-allowed; }
-    .btn-rep-done { background: #2f9e44; color: #fff; padding: 6px 12px;
-                    font-size: 12px; border-radius: 10px; box-shadow: none; }
-    .btn-rep-done:disabled { background: #cbd5e0; color: #718096;
-                             cursor: not-allowed; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-body { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #e6f5ec; border-radius: 22px; padding: 20px; box-shadow: 8px 8px 16px #9bb8a8; }
+    .auth-overlay { position: fixed; inset: 0; background: rgba(45, 66, 53, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .auth-box { width: 100%; max-width: 380px; background: #e6f5ec; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
+    @keyframes pulseAlert { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+    .consult-banner { background: #fff5f5; border: 2px solid #fc8181; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(229,62,62,0.18); animation: pulseAlert 2s infinite; }
+    .repair-banner { background: #fffaf0; border: 2px solid #f6ad55; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(221,107,32,0.16); }
+    .repair-row { background: #fff; border: 1px solid #fbd38d; border-radius: 10px; padding: 8px 12px; margin-top: 6px; font-size: 13px; font-weight: bold; color: #2d3748; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .repair-row.dimmed { background: #edf2f7; color: #a0aec0; border-color: #cbd5e0; }
+    .btn-rep-take { background: #ed8936; color: #fff; padding: 6px 12px; font-size: 12px; border-radius: 10px; box-shadow: none; }
+    .btn-rep-take:disabled { background: #cbd5e0; color: #718096; cursor: not-allowed; }
+    .btn-rep-done { background: #2f9e44; color: #fff; padding: 6px 12px; font-size: 12px; border-radius: 10px; box-shadow: none; }
+    .btn-rep-done:disabled { background: #cbd5e0; color: #718096; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -112,45 +81,31 @@
       <h1 class="login-title">🦷 ふくい歯科クリニック<br>受注・納品登録システム</h1>
       <div class="clock" id="clock">読み込み中...</div>
       <div style="max-width:420px; margin:0 auto;">
-        <div style="text-align:left; font-size:12px; font-weight:bold;
-                    margin-bottom:3px;">業者名を選択してください</div>
+        <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">業者名を選択してください</div>
         <select id="login-vendor" tabindex="-1" onchange="checkLoginReady()"
-          style="margin-bottom:8px;">
-          <option value="">-- 業者名を選択 --</option>
-        </select>
-        <div style="text-align:left; font-size:12px; font-weight:bold;
-                    margin-bottom:3px;">4桁パスワード</div>
-        <input type="password" id="login-pass" maxlength="4"
-          inputmode="numeric" placeholder="****" oninput="checkLoginReady()"
-          onkeydown="if(event.key==='Enter')this.blur()"
-          style="text-align:center; letter-spacing:8px; font-size:19px;
-                 margin-bottom:12px;">
+          style="margin-bottom:8px;"><option value="">-- 業者名を選択 --</option></select>
+        <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">4桁パスワード</div>
+        <input type="password" id="login-pass" maxlength="4" inputmode="numeric"
+          placeholder="****" oninput="checkLoginReady()" onkeydown="if(event.key==='Enter')this.blur()"
+          style="text-align:center; letter-spacing:8px; font-size:19px; margin-bottom:12px;">
       </div>
-      <div style="font-size:23px; font-weight:bold; line-height:1.4;
-                  color:#2b8a3e; text-align:center;">
+      <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#2b8a3e; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
           <div>① 業者名を選択</div>
           <div>② ４桁PINを入力</div>
           <div>③ 【入室】ボタンを押下</div>
         </div>
-        <div style="margin-top:8px;">
-          ※業者名の新規登録やPINを忘れた場合は<br>管理者までお知らせください
-        </div>
+        <div style="margin-top:8px;">※業者名の新規登録やPINを忘れた場合は<br>管理者までお知らせください</div>
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.0</span>
-      <span class="ver-text" style="text-align:center;">
-        © 2026 Fukui Dental Clinic. All Rights Reserved.
-      </span>
+      <span class="ver-text">Ver.1.4.6</span>
+      <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled
-        style="padding:18px 46px; font-size:22px; border-radius:16px;">
-        入室 ➡
-      </button>
+        style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
-
 
   
 
@@ -160,9 +115,7 @@
     <div style="display:flex; flex-direction:column; flex:1;">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
-          <strong style="font-size:19px; color:#2b8a3e;">
-            📦 受注処理・納品処理
-          </strong>
+          <strong style="font-size:19px; color:#2b8a3e;">📦 受注処理・納品処理</strong>
           <span id="vendor-badge"
             style="background:#b2f2bb; padding:4px 12px; border-radius:10px;
                    font-size:13px; font-weight:bold;"></span>
@@ -171,18 +124,14 @@
           ※納品時は単価を入力して全数または一部納品を押してください
         </span>
       </div>
-      <div id="status"
-        style="color:#e53e3e; font-size:12px; font-weight:bold;
-               text-align:center;"></div>
+      <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
       <div id="vendor-consult-box"></div>
       <div id="vendor-repair-box"></div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:25%; text-align:left; padding-left:14px;">
-                品名
-              </th>
+              <th style="width:25%; text-align:left; padding-left:14px;">品名</th>
               <th style="width:11%;">メーカー名</th>
               <th style="width:8%;">注文数</th>
               <th style="width:7%;">受注確認</th>
@@ -197,40 +146,32 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.0</span>
+      <span class="ver-text">Ver.1.4.6</span>
       <button type="button" class="btn" id="exit-btn"
         style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
   <div class="modal" id="admin-auth-modal">
     <div class="modal-body" style="max-width:360px;">
-      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">
-        管理者ログイン
-      </h3>
+      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">管理者ログイン</h3>
       <label style="font-size:12px; font-weight:bold;">管理者ID</label>
-      <input type="text" id="admin-id" placeholder="IDを入力"
-        style="margin:6px 0 12px;">
+      <input type="text" id="admin-id" placeholder="IDを入力" style="margin:6px 0 12px;">
       <label style="font-size:12px; font-weight:bold;">パスワード</label>
-      <input type="password" id="admin-pw" placeholder="パスワードを入力"
-        style="margin:6px 0 6px;">
-      <label style="display:inline-flex; align-items:center; gap:5px;
-                    font-size:11px; color:#5a7565; margin-bottom:14px;
-                    cursor:pointer;">
-        <input type="checkbox"
-          style="width:13px; height:13px; accent-color:#2f9e44;"
-          onchange="document.getElementById('admin-pw').type =
-            this.checked ? 'text' : 'password'">
+      <input type="password" id="admin-pw" placeholder="パスワードを入力" style="margin:6px 0 6px;">
+      <label style="display:inline-flex; align-items:center; gap:5px; font-size:11px;
+                    color:#5a7565; margin-bottom:14px; cursor:pointer;">
+        <input type="checkbox" style="width:13px; height:13px; accent-color:#2f9e44;"
+          onchange="document.getElementById('admin-pw').type = this.checked ? 'text' : 'password'">
         パスワードを表示する
       </label>
       <div style="display:flex; gap:10px;">
-        <button type="button" class="btn" id="auth-close"
-          style="flex:1;">閉じる</button>
-        <button type="button" class="btn btn-primary" id="auth-ok"
-          style="flex:1;">認証</button>
+        <button type="button" class="btn" id="auth-close" style="flex:1;">閉じる</button>
+        <button type="button" class="btn btn-primary" id="auth-ok" style="flex:1;">認証</button>
       </div>
     </div>
   </div>
 
+  
 
 
   
@@ -238,116 +179,48 @@
     <!-- ここから v-4 -->
   <div class="modal" id="admin-modal">
     <div class="modal-body">
-      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">
-        業者名・4桁パスワード管理
-      </h3>
+      <h3 style="margin:0 0 14px; text-align:center; color:#2b8a3e;">業者名・4桁パスワード管理</h3>
       <label style="font-size:12px; font-weight:bold;">新しい業者を追加</label>
       <div style="display:flex; gap:6px; margin:6px 0 16px;">
         <input type="text" id="adm-new-v" placeholder="業者名" style="flex:2;">
-        <input type="text" id="adm-new-p" maxlength="4" placeholder="4桁PASS"
-          style="flex:1; text-align:center;">
-        <button type="button" class="btn btn-primary" id="adm-add-btn"
-          style="white-space:nowrap;">追加</button>
+        <input type="text" id="adm-new-p" maxlength="4" placeholder="4桁PASS" style="flex:1; text-align:center;">
+        <button type="button" class="btn btn-primary" id="adm-add-btn" style="white-space:nowrap;">追加</button>
       </div>
-      <div style="font-size:12px; font-weight:bold;">
-        登録済み業者（業者名・4桁PIN変更／削除）
-      </div>
-      <div style="font-size:11px; color:#c53030; margin-top:2px;">
-        ※一度の操作では、業者名とPINのどちらか一方しか変更できません
-      </div>
+      <div style="font-size:12px; font-weight:bold;">登録済み業者（業者名・4桁PIN変更／削除）</div>
+      <div style="font-size:11px; color:#c53030; margin-top:2px;">※一度の操作では、業者名とPINのどちらか一方しか変更できません</div>
       <div id="adm-vendor-list" style="margin:8px 0 16px;"></div>
-      <button type="button" class="btn" id="admin-close"
-        style="width:100%;">閉じる</button>
+      <button type="button" class="btn" id="admin-close" style="width:100%;">閉じる</button>
     </div>
   </div>
 
   <div class="auth-overlay" id="clinic-auth-modal">
     <div class="auth-box">
       <h3 style="margin:0 0 8px; color:#2b8a3e;">🔒 クリニック専用認証</h3>
-      <p style="font-size:12px; color:#2d4235; margin:0 0 12px;">
-        初回のみ医院パスコードを入力してください
-      </p>
-      <input type="text" id="clinic-pass-input" autocomplete="off"
-        autocapitalize="off" autocorrect="off" spellcheck="false"
-        placeholder="パスコードを入力"
-        onkeydown="if(event.key==='Enter')saveClinicPass()"
-        style="margin-bottom:8px; text-align:center;
-               -webkit-text-security:disc;">
-      <div id="clinic-auth-err"
-        style="font-size:12px; color:#e53e3e; font-weight:bold;
-               min-height:18px; margin-bottom:8px;"></div>
-      <button type="button" class="btn btn-primary" id="clinic-pass-btn"
-        onclick="saveClinicPass()" style="width:100%; padding:11px;">
-        認証して開く
-      </button>
+      <p style="font-size:12px; color:#2d4235; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
+      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
+      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
     </div>
   </div>
 
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var currentVendor = "", vendors = new Array(), items = new Array();
-    var consults = new Array(), repairs = new Array();
-    var justCompletedIds = new Array();
+    var currentVendor = "", vendors = new Array(), items = new Array(), consults = new Array(), repairs = new Array(), justCompletedIds = new Array();
 
-    function normalizeClinicPass(raw) {
-      return String(raw || "")
-        .replace(/[！-～]/g, function(s) {
-          return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
-        })
-        .replace(/\s+/g, "")
-        .toLowerCase();
-    }
     function getClinicPass() {
-      return normalizeClinicPass(localStorage.getItem("fdc_clinic_pass") || "");
+      return localStorage.getItem("fdc_clinic_pass") || "";
     }
-    async function saveClinicPass() {
-      var inp = document.getElementById("clinic-pass-input");
-      var errEl = document.getElementById("clinic-auth-err");
-      var btn = document.getElementById("clinic-pass-btn");
-      var v = normalizeClinicPass(inp ? inp.value : "");
-      if (!v) {
-        if (errEl) errEl.innerText = "パスコードを入力してください";
-        return;
-      }
-      if (btn) { btn.disabled = true; btn.innerText = "認証確認中..."; }
-      if (errEl) errEl.innerText = "";
-      try {
-        var testRes = await fetch(SB_URL + "/vendors?select=id&limit=1", {
-          headers: {
-            "apikey": SB_KEY,
-            "Authorization": "Bearer " + SB_KEY,
-            "Content-Type": "application/json",
-            "x-clinic-pass": v
-          }
-        });
-        if (!testRes.ok) {
-          if (errEl) errEl.innerText = "パスコードが正しくありません";
-          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
-          return;
-        }
-        var rows = await testRes.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          if (errEl) errEl.innerText = "パスコードが正しくありません";
-          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
-          return;
-        }
-        localStorage.setItem("fdc_clinic_pass", v);
-        document.getElementById("clinic-auth-modal").style.display = "none";
-        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
-        loadAll(false, true);
-      } catch (e) {
-        if (errEl) errEl.innerText = "通信エラー：接続を確認してください";
-        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
-      }
+    function saveClinicPass() {
+      var v = document.getElementById("clinic-pass-input").value.trim();
+      if (!v) return;
+      localStorage.setItem("fdc_clinic_pass", v);
+      document.getElementById("clinic-auth-modal").style.display = "none";
+      loadAll();
     }
     function openClinicReauth() {
-      var inp = document.getElementById("clinic-pass-input");
-      var errEl = document.getElementById("clinic-auth-err");
-      if (inp) inp.value = "";
-      if (errEl) errEl.innerText = "";
+      document.getElementById("clinic-pass-input").value = "";
       document.getElementById("clinic-auth-modal").style.display = "flex";
-      setTimeout(function() { if (inp) inp.focus(); }, 50);
+      setTimeout(function(){ document.getElementById("clinic-pass-input").focus(); }, 50);
     }
     function checkClinicAuth() {
       if (!getClinicPass()) {
@@ -357,8 +230,6 @@
       return true;
     }
     checkClinicAuth();
-
-
 
         // ここから v-5
     function checkLoginReady() {
@@ -462,28 +333,6 @@
             // ここから v-7
     var isLoadingAll = false;
     var masterLoaded = false;
-    var lastPollSnapshot = "";
-
-    function setStatusMsg(msg) {
-      var el = document.getElementById("status");
-      if (el) el.innerText = msg || "";
-    }
-
-    function isAnyModalOpenForPoll() {
-      var ids = new Array(
-        "admin-auth-modal", "admin-modal", "clinic-auth-modal"
-      );
-      return ids.some(function(id) {
-        var el = document.getElementById(id);
-        return el && el.style.display === "flex";
-      });
-    }
-
-    function isClinicActiveHours() {
-      var now = new Date();
-      var mins = now.getHours() * 60 + now.getMinutes();
-      return mins >= (7 * 60 + 30) && mins <= (20 * 60);
-    }
 
     async function loadAll(keepTemp, forceMaster) {
       if (!getClinicPass()) return;
@@ -493,111 +342,68 @@
       try {
         if (!masterLoaded || forceMaster) {
           var r0 = await api("/vendors?select=id,name,passcode&order=name.asc");
-          if (!r0.ok) throw new Error(await r0.text());
-          vendors = await r0.json();
-          var sel = document.getElementById("login-vendor"), old = sel.value;
-          sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' +
-            vendors.map(function(v) {
+          if (r0.ok) {
+            vendors = await r0.json();
+            var sel = document.getElementById("login-vendor"), old = sel.value;
+            sel.innerHTML = '<option value="">-- 業者名を選択 --</option>' + vendors.map(function(v) {
               return '<option value="' + v.name + '">' + v.name + '</option>';
             }).join("");
-          if (vendors.some(function(v) { return v.name === old; })) {
-            sel.value = old;
+            if (vendors.some(function(v) { return v.name === old; })) sel.value = old;
+            checkLoginReady();
+            var isAdmOpen = document.getElementById("admin-modal").style.display === "flex";
+            if (!isAdmOpen) {
+              document.getElementById("adm-vendor-list").innerHTML = vendors.length ? vendors.map(function(v, i) {
+                return '<div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; ' +
+                  'padding:8px; border-radius:12px; box-shadow:inset 2px 2px 5px #c5dcd0;">' +
+                  '<input type="text" id="vn-' + i + '" value="' + v.name.replace(/"/g, "&quot;") +
+                  '" style="flex:2; padding:6px; font-weight:bold;">' +
+                  '<input type="text" id="vp-' + i + '" value="' + (v.passcode || '') +
+                  '" maxlength="4" placeholder="4桁" style="flex:1; padding:6px; text-align:center;">' +
+                  '<button type="button" class="btn btn-primary" ' +
+                  'style="padding:6px 10px; font-size:12px; white-space:nowrap;" ' +
+                  'onclick="updateVendor(' + i + ')">保存</button>' +
+                  '<button type="button" class="btn btn-danger" style="white-space:nowrap;" ' +
+                  'onclick="delVendor(' + i + ')">削除</button></div>';
+              }).join("") : '<p style="font-size:13px; color:#6b8776; text-align:center;">登録されている業者はいません</p>';
+            }
           }
-          checkLoginReady();
-
-          var isAdmOpen =
-            document.getElementById("admin-modal").style.display === "flex";
-          if (!isAdmOpen) {
-            document.getElementById("adm-vendor-list").innerHTML =
-              vendors.length
-                ? vendors.map(function(v, i) {
-                    return '<div style="display:flex; gap:6px; ' +
-                      'align-items:center; margin-bottom:8px; padding:8px; ' +
-                      'border-radius:12px; ' +
-                      'box-shadow:inset 2px 2px 5px #c5dcd0;">' +
-                      '<input type="text" id="vn-' + i + '" value="' +
-                      v.name.replace(/"/g, "&quot;") +
-                      '" style="flex:2; padding:6px; font-weight:bold;">' +
-                      '<input type="text" id="vp-' + i + '" value="' +
-                      (v.passcode || '') +
-                      '" maxlength="4" placeholder="4桁" ' +
-                      'style="flex:1; padding:6px; text-align:center;">' +
-                      '<button type="button" class="btn btn-primary" ' +
-                      'style="padding:6px 10px; font-size:12px; ' +
-                      'white-space:nowrap;" ' +
-                      'onclick="updateVendor(' + i + ')">保存</button>' +
-                      '<button type="button" class="btn btn-danger" ' +
-                      'style="white-space:nowrap;" ' +
-                      'onclick="delVendor(' + i + ')">削除</button></div>';
-                  }).join("")
-                : '<p style="font-size:13px; color:#6b8776; ' +
-                  'text-align:center;">登録されている業者はいません</p>';
-          }
-          if (vendors.length > 0) masterLoaded = true;
+          masterLoaded = true;
         }
-        if (!currentVendor && !forceMaster) {
-          setStatusMsg("");
-          return;
-        }
-
         var invCols = "id,vendor,item_name,maker,ordered_qty,unit," +
           "order_confirmed,order_confirmed_at,today_delivery,unit_price";
         var r1 = await api("/inventory?select=" + invCols + "&order=id.asc");
         if (!r1.ok) throw new Error(await r1.text());
-        var nextItems = await r1.json();
-        var r2 = await api(
-          "/consultations?select=id,vendor,category,staff_name,detail&order=id.asc"
-        );
-        var nextConsults = r2.ok ? await r2.json() : consults;
+        items = await r1.json();
+        var r2 = await api("/consultations?select=id,vendor,category,staff_name,detail&order=id.asc");
+        if (r2.ok) consults = await r2.json();
         var repCols = "id,vendor,is_returned,vendor_status,deposit_date," +
           "maker,item_name,serial_no,symptom,estimate_req,staff_name";
         var r3 = await api("/repairs?select=" + repCols + "&order=id.asc");
-        var nextRepairs = r3.ok ? await r3.json() : repairs;
-
-        var snap = JSON.stringify({
-          v: currentVendor, i: nextItems, c: nextConsults,
-          r: nextRepairs, j: justCompletedIds
-        });
-        if (!forceMaster && snap === lastPollSnapshot) {
-          setStatusMsg("");
-          return;
-        }
-        lastPollSnapshot = snap;
-        items = nextItems;
-        consults = nextConsults;
-        repairs = nextRepairs;
-
+        if (r3.ok) repairs = await r3.json();
         var act = document.activeElement;
-        var isEditing = act && act.id &&
-          (act.id.indexOf("price-") === 0 || act.id.indexOf("part-") === 0);
+        var isEditing = act && act.id && (act.id.indexOf("price-") === 0 || act.id.indexOf("part-") === 0);
         if (currentVendor && !isEditing) renderOrders();
-        setStatusMsg("");
+        document.getElementById("status").innerText = "";
       } catch (e) {
-        setStatusMsg("エラー: " + e.message);
+        document.getElementById("status").innerText = "エラー: " + e.message;
       } finally {
         isLoadingAll = false;
       }
     }
-
     loadAll(false, true);
     setInterval(function() {
       if (document.hidden) return;
-      if (!currentVendor) return;
-      if (isAnyModalOpenForPoll()) return;
-      if (!isClinicActiveHours()) return;
       loadAll(false, false);
-    }, 45000);
+    }, 15000);
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden && currentVendor && !isAnyModalOpenForPoll()) {
-        loadAll(false, true);
-      }
+      if (!document.hidden) loadAll(false, true);
     });
     async function takeRepair(id) {
       await api("/repairs?id=eq." + id, {
         method: "PATCH",
         body: JSON.stringify({ vendor_status: "in_progress" })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
     async function finishRepair(id) {
       justCompletedIds.push(id);
@@ -605,107 +411,79 @@
         method: "PATCH",
         body: JSON.stringify({ vendor_status: "completed" })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
     async function toggleOrderConfirm(id, isChecked) {
       var now = new Date();
       var ts = isChecked
         ? ((now.getMonth() + 1) + "/" + now.getDate() + " " +
-           String(now.getHours()).padStart(2, "0") + ":" +
-           String(now.getMinutes()).padStart(2, "0"))
+           String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0"))
         : "";
       await api("/inventory?id=eq." + id, {
         method: "PATCH",
-        body: JSON.stringify({
-          order_confirmed: isChecked, order_confirmed_at: ts
-        })
+        body: JSON.stringify({ order_confirmed: isChecked, order_confirmed_at: ts })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
-
-
-
-
-
-
-
 
 
     
 
         // ここから v-8
     async function doneConsult(id) {
-      var msg = "スタッフへの対応が完了しましたか？（この通知を消去します）";
-      if (confirm(msg)) {
+      if (confirm("スタッフへの対応が完了しましたか？（この通知を消去します）")) {
         await api("/consultations?id=eq." + id, { method: "DELETE" });
-        await loadAll(true, true);
+        await loadAll(true, false);
       }
     }
     async function deliverAll(id) {
       var it = items.find(function(x) { return x.id === id; });
       if (!it) return;
       var rawPrice = document.getElementById("price-" + id).value.trim();
-      if (rawPrice === "") {
-        return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
-      }
-      var price = Number(rawPrice);
-      var oq = Number(it.ordered_qty);
-      var td = Number(it.today_delivery || 0);
+      if (rawPrice === "") return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
+      var price = Number(rawPrice), oq = Number(it.ordered_qty), td = Number(it.today_delivery || 0);
       var payload = {
         ordered_qty: 0, order_confirmed: false, order_confirmed_at: "",
         today_delivery: td + oq, unit_price: price, delivery_checked: false
       };
-      await api("/inventory?id=eq." + id, {
-        method: "PATCH", body: JSON.stringify(payload)
-      });
-      alert(it.item_name + " を全数納品（" + oq + (it.unit || "個") +
-        "・単価" + price + "円）として送信しました！");
-      await loadAll(true, true);
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) });
+      alert(it.item_name + " を全数納品（" + oq + (it.unit || "個") + "・単価" + price + "円）として送信しました！");
+      await loadAll(true, false);
     }
     async function deliverPart(id) {
       var it = items.find(function(x) { return x.id === id; });
       if (!it) return;
       var rawPrice = document.getElementById("price-" + id).value.trim();
-      if (rawPrice === "") {
-        return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
-      }
-      var price = Number(rawPrice);
-      var partQty = Number(document.getElementById("part-" + id).value);
-      var remain = Number(it.ordered_qty) - partQty;
-      var td = Number(it.today_delivery || 0);
+      if (rawPrice === "") return alert("単価（円）を入力してください（0円の場合は 0 と入力）");
+      var price = Number(rawPrice), partQty = Number(document.getElementById("part-" + id).value);
+      var remain = Number(it.ordered_qty) - partQty, td = Number(it.today_delivery || 0);
       var payload = {
         ordered_qty: remain, today_delivery: td + partQty,
         unit_price: price, delivery_checked: false
       };
-      await api("/inventory?id=eq." + id, {
-        method: "PATCH", body: JSON.stringify(payload)
-      });
-      alert(it.item_name + " を一部納品（" + partQty + (it.unit || "個") +
-        "・単価" + price + "円）しました。残注文数は " + remain +
-        (it.unit || "個") + " です。");
-      await loadAll(true, true);
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) });
+      alert(it.item_name + " を一部納品（" + partQty + (it.unit || "個") + "・単価" + price +
+        "円）しました。残注文数は " + remain + (it.unit || "個") + " です。");
+      await loadAll(true, false);
     }
-    document.getElementById("enter-btn").onclick = async function() {
+    document.getElementById("enter-btn").onclick = function() {
       var vName = document.getElementById("login-vendor").value;
       var pw = document.getElementById("login-pass").value.trim();
       if (!vName) return alert("業者名を選択してください");
       var vObj = vendors.find(function(v) { return v.name === vName; });
       if (!vObj || !vObj.passcode) {
-        return alert("この業者はまだパスワードが設定されていません。" +
-          "管理画面から設定してください。");
+        return alert("この業者はまだパスワードが設定されていません。管理画面から設定してください。");
       }
       if (vObj.passcode !== pw) return alert("4桁パスワードが正しくありません");
       currentVendor = vName;
-      document.getElementById("vendor-badge").innerText =
-        "業者: " + currentVendor;
+      document.getElementById("vendor-badge").innerText = "業者: " + currentVendor;
       document.getElementById("login-screen").style.display = "none";
       document.getElementById("main-screen").style.display = "flex";
-      await loadAll(false, true);
+      renderOrders();
     };
     document.getElementById("exit-btn").onclick = function() {
       currentVendor = "";
       justCompletedIds = new Array();
-      lastPollSnapshot = "";
       document.getElementById("login-pass").value = "";
       checkLoginReady();
       document.getElementById("main-screen").style.display = "none";
@@ -737,12 +515,8 @@
       var n = document.getElementById("adm-new-v").value.trim();
       var p = document.getElementById("adm-new-p").value.trim();
       if (!n) return alert("業者名を入力してください");
-      if (p && p.length !== 4) {
-        return alert("パスワードは4桁の数字で入力してください");
-      }
-      var res = await api("/vendors", {
-        method: "POST", body: JSON.stringify({ name: n, passcode: p })
-      });
+      if (p && p.length !== 4) return alert("パスワードは4桁の数字で入力してください");
+      var res = await api("/vendors", { method: "POST", body: JSON.stringify({ name: n, passcode: p }) });
       if (!res.ok) return alert("登録エラー: " + await res.text());
       document.getElementById("adm-new-v").value = "";
       document.getElementById("adm-new-p").value = "";
@@ -755,17 +529,14 @@
       if (!v) return;
       var newName = document.getElementById("vn-" + idx).value.trim();
       var newPass = document.getElementById("vp-" + idx).value.trim();
-      var nameChanged = newName !== v.name;
-      var passChanged = newPass !== (v.passcode || "");
+      var nameChanged = newName !== v.name, passChanged = newPass !== (v.passcode || "");
       if (!nameChanged && !passChanged) return alert("変更箇所がありません");
       if (nameChanged && passChanged) {
         return alert("一度の操作では、業者名とPINのどちらか一方しか変更できません。");
       }
       if (nameChanged) {
         if (!newName) return alert("業者名を入力してください");
-        if (vendors.some(function(x, j) {
-          return j !== idx && x.name === newName;
-        })) {
+        if (vendors.some(function(x, j) { return j !== idx && x.name === newName; })) {
           return alert("すでに同じ業者名が登録されています");
         }
         var res = await api("/vendors?name=eq." + encodeURIComponent(v.name), {
@@ -797,9 +568,7 @@
       var v = vendors.at(idx);
       if (!v) return;
       if (confirm(v.name + " を削除しますか？")) {
-        await api("/vendors?name=eq." + encodeURIComponent(v.name), {
-          method: "DELETE"
-        });
+        await api("/vendors?name=eq." + encodeURIComponent(v.name), { method: "DELETE" });
         document.getElementById("admin-modal").style.display = "none";
         await loadAll(true, true);
         document.getElementById("admin-modal").style.display = "flex";
@@ -808,6 +577,4 @@
   </script>
 </body>
 </html>
-
-
 
