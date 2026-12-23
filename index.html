@@ -3,12 +3,14 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0,
+             maximum-scale=1.0, user-scalable=no">
   <title>受注・納品登録システム</title>
   <link rel="apple-touch-icon" id="app-icon">
   <link rel="icon" type="image/png" id="tab-icon">
   <script>
-    (function(){
+    (function() {
       var c = document.createElement("canvas"); c.width = c.height = 512;
       var x = c.getContext("2d");
       var g = x.createLinearGradient(0, 0, 512, 512);
@@ -16,7 +18,8 @@
       x.fillStyle = g; x.fillRect(0, 0, 512, 512);
       x.fillStyle = "#ffffff"; x.font = "900 210px sans-serif";
       x.textAlign = "center"; x.textBaseline = "middle";
-      x.shadowColor = "rgba(0,70,30,0.4)"; x.shadowBlur = 16; x.shadowOffsetY = 6;
+      x.shadowColor = "rgba(0,70,30,0.4)";
+      x.shadowBlur = 16; x.shadowOffsetY = 6;
       x.fillText("291", 256, 268);
       var url = c.toDataURL("image/png");
       document.getElementById("app-icon").href = url;
@@ -25,30 +28,104 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
-    body { margin: 0; padding: 10px; background: #e6f5ec; color: #2d4235; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; touch-action: manipulation; }
-    .screen { width: 100%; max-width: 1280px; background: #e6f5ec; border-radius: 22px; padding: 14px 20px; box-shadow: 10px 10px 20px #c5dcd0, -10px -10px 20px #ffffff; display: flex; flex-direction: column; justify-content: space-between; }
+    body {
+      margin: 0; padding: 10px; background: #e6f5ec; color: #2d4235;
+      display: flex; justify-content: center; align-items: flex-start;
+      min-height: 100vh; touch-action: manipulation;
+    }
+    .screen {
+      width: 100%; max-width: 1280px; background: #e6f5ec;
+      border-radius: 22px; padding: 14px 20px;
+      box-shadow: 10px 10px 20px #c5dcd0, -10px -10px 20px #ffffff;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
     #main-screen { min-height: calc(100vh - 20px); }
-    .btn { background: #e6f5ec; border: none; border-radius: 12px; padding: 9px 14px; font-weight: bold; color: #2d4235; cursor: pointer; box-shadow: 3px 3px 6px #c5dcd0, -3px -3px 6px #ffffff; font-size: 13px; }
-    .btn:active { box-shadow: inset 2px 2px 5px #c5dcd0, inset -2px -2px 5px #ffffff; }
-    .btn-primary { background: #2f9e44; color: #fff; transition: opacity 0.2s; }
-    .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
-    .btn-sub { background: #3b82f6; color: #fff; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
-    .btn-danger { background: #feb2b2; color: #4a3b3e; padding: 5px 10px; font-size: 12px; }
-    select, input[type="text"], input[type="password"], input[type="number"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #e6f5ec; box-shadow: inset 3px 3px 6px #c5dcd0, inset -3px -3px 6px #ffffff; font-size: 15px; color: #2d4235; }
-    .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
-    .login-title { font-size: 32px; color: #2b8a3e; margin: 0 0 8px; line-height: 1.25; }
-    .clock { font-size: 18px; font-weight: bold; color: #22543d; max-width: 420px; margin: 0 auto 10px; padding: 8px; border-radius: 14px; box-shadow: inset 3px 3px 6px #c5dcd0, inset -3px -3px 6px #ffffff; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #cde3d6; }
+    .btn {
+      background: #e6f5ec; border: none; border-radius: 12px;
+      padding: 9px 14px; font-weight: bold; color: #2d4235;
+      cursor: pointer; font-size: 13px;
+      box-shadow: 3px 3px 6px #c5dcd0, -3px -3px 6px #ffffff;
+    }
+    .btn:active {
+      box-shadow: inset 2px 2px 5px #c5dcd0, inset -2px -2px 5px #ffffff;
+    }
+    .btn-primary {
+      background: #2f9e44; color: #fff; transition: opacity 0.2s;
+    }
+    .btn-primary:disabled {
+      opacity: 0.35; cursor: not-allowed; box-shadow: none;
+    }
+    .btn-sub {
+      background: #3b82f6; color: #fff; padding: 6px 8px;
+      font-size: 12px; white-space: nowrap;
+    }
+    .btn-danger {
+      background: #feb2b2; color: #4a3b3e; padding: 5px 10px;
+      font-size: 12px;
+    }
+    .btn-top-refresh {
+      padding: 8px 14px !important; font-size: 14px !important;
+      border-radius: 11px !important; font-weight: 900 !important;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%) !important;
+      color: #1e40af !important; border: 2px solid #3b82f6 !important;
+      border-bottom: 4px solid #1d4ed8 !important;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25),
+        inset 0 1px 0 #ffffff !important;
+      transform: translateY(-1px); white-space: nowrap;
+    }
+    .btn-top-refresh:active {
+      transform: translateY(2px); border-bottom-width: 2px !important;
+    }
+    select, input[type="text"], input[type="password"],
+    input[type="number"] {
+      width: 100%; padding: 9px 11px; border: none; border-radius: 12px;
+      background: #e6f5ec;
+      box-shadow: inset 3px 3px 6px #c5dcd0, inset -3px -3px 6px #ffffff;
+      font-size: 15px; color: #2d4235;
+    }
+    .login-center {
+      max-width: 720px; width: 100%; margin: 0 auto; text-align: center;
+    }
+    .login-title {
+      font-size: 32px; color: #2b8a3e; margin: 0 0 8px; line-height: 1.25;
+    }
+    .clock {
+      font-size: 18px; font-weight: bold; color: #22543d;
+      max-width: 420px; margin: 0 auto 10px; padding: 8px;
+      border-radius: 14px;
+      box-shadow: inset 3px 3px 6px #c5dcd0, inset -3px -3px 6px #ffffff;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 2px solid #cde3d6;
+    }
     .table-wrap { overflow-x: auto; flex: 1; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 900px; table-layout: fixed; }
-    th { text-align: center; font-size: 12px; color: #22543d; padding: 5px 3px; font-weight: bold; }
-    td { background: #e6f5ec; padding: 8px 4px; text-align: center; font-size: 14px; font-weight: bold; box-shadow: 0 2px 5px #c5dcd0; }
+    table {
+      width: 100%; border-collapse: separate; border-spacing: 0 6px;
+      min-width: 900px; table-layout: fixed;
+    }
+    th {
+      text-align: center; font-size: 12px; color: #22543d;
+      padding: 5px 3px; font-weight: bold;
+    }
+    td {
+      background: #e6f5ec; padding: 8px 4px; text-align: center;
+      font-size: 14px; font-weight: bold; box-shadow: 0 2px 5px #c5dcd0;
+    }
     td:first-child { border-radius: 12px 0 0 12px; }
     td:last-child { border-radius: 0 12px 12px 0; }
     .double-sep { border-right: 4px double #6b8776 !important; }
     .name-confirmed { color: #94a89c !important; opacity: 0.55; }
-    .chk-order { width: 21px; height: 21px; accent-color: #2f9e44; cursor: pointer; vertical-align: middle; }
-    .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; padding-top: 4px; }
+    .chk-order {
+      width: 21px; height: 21px; accent-color: #2f9e44;
+      cursor: pointer; vertical-align: middle;
+    }
+    .footer-bar {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-top: 10px; padding-top: 4px;
+    }
 
 
 
@@ -140,7 +217,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.0</span>
+      <span class="ver-text">Ver.1.6.0</span>
       <span class="ver-text" style="text-align:center;">
         © 2026 Fukui Dental Clinic. All Rights Reserved.
       </span>
@@ -150,6 +227,7 @@
       </button>
     </div>
   </div>
+
 
 
   
@@ -167,9 +245,14 @@
             style="background:#b2f2bb; padding:4px 12px; border-radius:10px;
                    font-size:13px; font-weight:bold;"></span>
         </div>
-        <span style="font-size:12px; color:#496b57; font-weight:bold;">
-          ※納品時は単価を入力して全数または一部納品を押してください
-        </span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:12px; color:#496b57; font-weight:bold;">
+            ※納品時は単価を入力して全数または一部納品を押してください
+          </span>
+          <button type="button" class="btn btn-top-refresh"
+            id="manual-refresh-btn"
+            onclick="manualRefreshVendorBoard()">🔄 更新</button>
+        </div>
       </div>
       <div id="status"
         style="color:#e53e3e; font-size:12px; font-weight:bold;
@@ -197,7 +280,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.0</span>
+      <span class="ver-text">Ver.1.6.0</span>
       <button type="button" class="btn" id="exit-btn"
         style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
@@ -398,6 +481,10 @@
           '</div></div>';
       }).join("");
 
+
+
+
+      
           // ここから v-6
       var myRepairs = repairs.filter(function(r){
         if (r.vendor !== currentVendor || r.is_returned) return false;
@@ -458,14 +545,21 @@
 
 
 
-            // ここから v-7
+
+
+                // ここから v-7
     var isLoadingAll = false;
     var masterLoaded = false;
     var lastPollSnapshot = "";
+    var lastSyncedAt = 0;
+    var ACTION_SYNC_INTERVAL_MS = 20000;
 
-    function setStatusMsg(msg) {
+    function setStatusMsg(msg, colorCode) {
       var el = document.getElementById("status");
-      if (el) el.innerText = msg || "";
+      if (el) {
+        el.style.color = colorCode || "#e53e3e";
+        el.innerText = msg || "";
+      }
     }
 
     function isAnyModalOpenForPoll() {
@@ -478,12 +572,39 @@
       });
     }
 
-    function isClinicActiveHours() {
-      var now = new Date();
-      var mins = now.getHours() * 60 + now.getMinutes();
-      return mins >= (7 * 60 + 30) && mins <= (20 * 60);
+    async function syncBeforeAction() {
+      if ((Date.now() - lastSyncedAt) >= ACTION_SYNC_INTERVAL_MS) {
+        lastPollSnapshot = "";
+        await loadAll(false, false);
+      }
     }
 
+    async function manualRefreshVendorBoard() {
+      var btn = document.getElementById("manual-refresh-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "🔄 更新中...";
+      }
+      try {
+        lastPollSnapshot = "";
+        await loadAll(false, true);
+        var stEl = document.getElementById("status");
+        if (stEl && !stEl.innerText) {
+          setStatusMsg("✔ 最新の注文・修理状況に更新しました", "#1e40af");
+          setTimeout(function() {
+            var curEl = document.getElementById("status");
+            if (curEl && curEl.innerText === "✔ 最新の注文・修理状況に更新しました") {
+              setStatusMsg("", "#e53e3e");
+            }
+          }, 2500);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "🔄 更新";
+        }
+      }
+    }
     async function loadAll(keepTemp, forceMaster) {
       if (!getClinicPass()) return;
       if (isLoadingAll) return;
@@ -533,7 +654,7 @@
           }
           if (vendors.length > 0) masterLoaded = true;
         }
-        if (!currentVendor && !forceMaster) {
+        if (!currentVendor) {
           setStatusMsg("");
           return;
         }
@@ -555,6 +676,7 @@
           v: currentVendor, i: nextItems, c: nextConsults,
           r: nextRepairs, j: justCompletedIds
         });
+        lastSyncedAt = Date.now();
         if (!forceMaster && snap === lastPollSnapshot) {
           setStatusMsg("");
           return;
@@ -575,25 +697,23 @@
         isLoadingAll = false;
       }
     }
+
     loadAll(false, true);
-    setInterval(function() {
-      if (document.hidden) return;
-      if (!currentVendor) return;
-      if (isAnyModalOpenForPoll()) return;
-      if (!isClinicActiveHours()) return;
-      loadAll(false, false);
-    }, 45000);
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden && currentVendor && !isAnyModalOpenForPoll()) {
-        loadAll(false, true);
+      if (!document.hidden && currentUserOrVendor() && !isAnyModalOpenForPoll()) {
+        syncBeforeAction();
       }
     });
+    function currentUserOrVendor() {
+      return Boolean(currentVendor);
+    }
+
     async function takeRepair(id) {
       await api("/repairs?id=eq." + id, {
         method: "PATCH",
         body: JSON.stringify({ vendor_status: "in_progress" })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
     async function finishRepair(id) {
       justCompletedIds.push(id);
@@ -601,7 +721,7 @@
         method: "PATCH",
         body: JSON.stringify({ vendor_status: "completed" })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
     async function toggleOrderConfirm(id, isChecked) {
       var now = new Date();
@@ -616,7 +736,7 @@
           order_confirmed: isChecked, order_confirmed_at: ts
         })
       });
-      await loadAll(true, true);
+      await loadAll(true, false);
     }
 
 
